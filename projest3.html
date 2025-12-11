@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UniMarket - University Marketplace</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 10px; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.8); }
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        @keyframes bounce-in {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-fadeInUp { animation: fadeInUp 0.6s ease-out forwards; }
+        .animate-fadeInDown { animation: fadeInDown 0.6s ease-out forwards; }
+        .animate-scaleIn { animation: scaleIn 0.4s ease-out forwards; }
+        .animate-slideInRight { animation: slideInRight 0.5s ease-out forwards; }
+        .animate-slideInLeft { animation: slideInLeft 0.5s ease-out forwards; }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .animate-bounce-in { animation: bounce-in 0.5s ease-out forwards; }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-dark {
+            background: rgba(15, 15, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Gradient Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        /* Card Styles */
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        /* Input Styles */
+        .input-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: #6366f1;
+        }
+
+        .nav-item.active .nav-icon {
+            transform: translateY(-2px);
+        }
+
+        .nav-indicator {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: #6366f1;
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active .nav-indicator {
+            opacity: 1;
+            bottom: calc(100% + 4px);
+        }
+
+        /* Page Transitions */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .section { display: none; }
+        .section.active { display: block; animation: fadeInUp 0.5s ease-out; }
+
+        /* Rating Stars */
+        .star {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .star:hover {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        .star.active {
+            color: #fbbf24;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+        }
+
+        /* Floating Elements */
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+        }
+
+        /* Chat Bubble */
+        .chat-bubble {
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        /* Status Badge */
+        .status-online {
+            box-shadow: 0 0 0 2px #0f0f1a, 0 0 10px #22c55e;
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        /* Custom Select */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        /* Glow Effects */
+        .glow-indigo { box-shadow: 0 0 30px rgba(99, 102, 241, 0.3); }
+        .glow-purple { box-shadow: 0 0 30px rgba(168, 85, 247, 0.3); }
+        .glow-pink { box-shadow: 0 0 30px rgba(236, 72, 153, 0.3); }
+        .glow-green { box-shadow: 0 0 30px rgba(34, 197, 94, 0.3); }
+
+        /* Hide scrollbar for chat */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Background Orbs -->
+    <div class="floating-orb w-72 h-72 bg-indigo-600/20 top-0 -left-20 fixed"></div>
+    <div class="floating-orb w-96 h-96 bg-purple-600/10 bottom-20 -right-32 fixed"></div>
+    <div class="floating-orb w-64 h-64 bg-pink-600/10 top-1/2 left-1/2 fixed"></div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page active min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-20 h-20 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 opacity-20 animate-float"></div>
+            <div class="absolute bottom-40 right-10 w-16 h-16 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 opacity-20 animate-float delay-200"></div>
+            <div class="absolute top-1/2 left-1/4 w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-red-500 opacity-20 animate-float delay-300"></div>
+        </div>
+
+        <div class="w-full max-w-sm relative z-10">
+            <!-- Logo -->
+            <div class="text-center mb-10 animate-fadeInDown">
+                <div class="w-24 h-24 mx-auto mb-6 relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-3xl rotate-6 opacity-50 blur-sm"></div>
+                    <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-3xl flex items-center justify-center animate-pulse-glow">
+                        <i class="fas fa-store text-4xl text-white"></i>
+                    </div>
+                </div>
+                <h1 class="text-4xl font-bold gradient-text mb-2">UniMarket</h1>
+                <p class="text-gray-400 text-sm">Your Campus Marketplace</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-5 animate-fadeInUp">
+                <div class="relative">
+                    <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <input type="text" id="universityId" required placeholder="University ID"
+                        class="w-full pl-12 pr-4 py-4 rounded-2xl input-field text-base outline-none">
+                </div>
+
+                <div class="relative">
+                    <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <input type="text" id="rollNo" required placeholder="Roll Number"
+                        class="w-full pl-12 pr-4 py-4 rounded-2xl input-field text-base outline-none">
+                </div>
+
+                <div class="relative">
+                    <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <input type="text" id="fullName" required placeholder="Full Name"
+                        class="w-full pl-12 pr-4 py-4 rounded-2xl input-field text-base outline-none">
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-2xl btn-primary text-white font-semibold text-lg mt-8">
+                    <i class="fas fa-arrow-right mr-2"></i> Enter Marketplace
+                </button>
+            </form>
+
+            <p class="text-center text-gray-500 text-sm mt-8 animate-fadeInUp delay-300">
+                <i class="fas fa-shield-alt mr-1"></i> Verified University Students Only
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardPage" class="page pb-24">
+        <!-- Header -->
+        <header class="sticky top-0 z-40 glass-dark p-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-store text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg gradient-text">UniMarket</h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Wallet -->
+                    <div class="bg-gradient-to-r from-emerald-500/20 to-green-500/20 px-4 py-2 rounded-full border border-emerald-500/30">
+                        <span class="text-emerald-400 font-semibold text-sm">
+                            <i class="fas fa-wallet mr-1"></i>₹<span id="walletAmount">5000</span>
+                        </span>
+                    </div>
+                    <!-- Profile -->
+                    <div onclick="showProfile()" class="w-10 h-10 bg-gradient-to-br from-pink-500 to-orange-500 rounded-full flex items-center justify-center cursor-pointer">
+                        <span id="userInitial" class="font-bold text-sm"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-4">
+            <!-- Home Section -->
+            <section id="homeSection" class="section active">
+                <!-- Greeting -->
+                <div class="mb-6 animate-fadeInUp">
+                    <h2 class="text-2xl font-bold mb-1">Hello, <span id="userNameDisplay" class="gradient-text"></span>!</h2>
+                    <p class="text-gray-400 text-sm">What would you like to do today?</p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-3 gap-3 mb-8 animate-fadeInUp delay-100">
+                    <div class="glass rounded-2xl p-4 text-center">
+                        <div class="text-2xl font-bold text-indigo-400">12</div>
+                        <div class="text-xs text-gray-400">Gigs</div>
+                    </div>
+                    <div class="glass rounded-2xl p-4 text-center">
+                        <div class="text-2xl font-bold text-purple-400">5</div>
+                        <div class="text-xs text-gray-400">Products</div>
+                    </div>
+                    <div class="glass rounded-2xl p-4 text-center">
+                        <div class="text-2xl font-bold text-pink-400">8</div>
+                        <div class="text-xs text-gray-400">Rentals</div>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <h3 class="text-lg font-semibold mb-4 animate-fadeInUp delay-200">Categories</h3>
+                <div class="space-y-4">
+                    <!-- Freelancing Card -->
+                    <div onclick="showSection('freelancing')" class="card rounded-3xl p-5 cursor-pointer animate-fadeInUp delay-200">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center glow-indigo">
+                                <i class="fas fa-laptop-code text-2xl text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg mb-1">Freelancing</h3>
+                                <p class="text-gray-400 text-sm">Hire talent or offer skills</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-500"></i>
+                        </div>
+                    </div>
+
+                    <!-- Hardware Card -->
+                    <div onclick="showSection('hardware')" class="card rounded-3xl p-5 cursor-pointer animate-fadeInUp delay-300">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-400 rounded-2xl flex items-center justify-center glow-purple">
+                                <i class="fas fa-microchip text-2xl text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg mb-1">Hardware</h3>
+                                <p class="text-gray-400 text-sm">Buy & sell electronics</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-500"></i>
+                        </div>
+                    </div>
+
+                    <!-- Renting Card -->
+                    <div onclick="showSection('renting')" class="card rounded-3xl p-5 cursor-pointer animate-fadeInUp delay-400">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-400 rounded-2xl flex items-center justify-center glow-green">
+                                <i class="fas fa-exchange-alt text-2xl text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg mb-1">Renting</h3>
+                                <p class="text-gray-400 text-sm">Rent or list items</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-500"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <h3 class="text-lg font-semibold mt-8 mb-4">Recent Activity</h3>
+                <div id="recentActivity" class="space-y-3">
+                    <div class="glass rounded-2xl p-4 flex items-center gap-4">
+                        <div class="w-10 h-10 bg-indigo-500/20 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-code text-indigo-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium">New gig posted</p>
+                            <p class="text-xs text-gray-400">Web Development - ₹2000</p>
+                        </div>
+                        <span class="text-xs text-gray-500">2h ago</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Freelancing Section -->
+            <section id="freelancingSection" class="section">
+                <!-- Back Button -->
+                <button onclick="showSection('home')" class="flex items-center gap-2 text-gray-400 mb-6">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back</span>
+                </button>
+
+                <!-- Role Selection -->
+                <div id="freelanceRoleSelect">
+                    <h2 class="text-2xl font-bold mb-2">Freelancing</h2>
+                    <p class="text-gray-400 mb-6">Choose how you want to participate</p>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="setFreelanceRole('hire')" class="card rounded-3xl p-6 text-center">
+                            <div class="w-16 h-16 mx-auto bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center mb-4">
+                                <i class="fas fa-search text-2xl text-white"></i>
+                            </div>
+                            <h3 class="font-bold mb-1">Hire</h3>
+                            <p class="text-xs text-gray-400">Find talent</p>
+                        </button>
+
+                        <button onclick="setFreelanceRole('work')" class="card rounded-3xl p-6 text-center">
+                            <div class="w-16 h-16 mx-auto bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mb-4">
+                                <i class="fas fa-briefcase text-2xl text-white"></i>
+                            </div>
+                            <h3 class="font-bold mb-1">Work</h3>
+                            <p class="text-xs text-gray-400">Offer skills</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hire View -->
+                <div id="hireView" class="hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold">Find Talent</h2>
+                        <button onclick="resetFreelanceView()" class="text-indigo-400 text-sm">
+                            <i class="fas fa-th-large mr-1"></i> Categories
+                        </button>
+                    </div>
+
+                    <!-- Search -->
+                    <div class="flex gap-3 mb-6">
+                        <div class="flex-1 relative">
+                            <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="searchGigs" placeholder="Search skills..."
+                                class="w-full pl-11 pr-4 py-3 rounded-xl input-field text-sm outline-none">
+                        </div>
+                        <button onclick="openFilterModal()" class="w-12 h-12 glass rounded-xl flex items-center justify-center">
+                            <i class="fas fa-sliders-h text-gray-400"></i>
+                        </button>
+                    </div>
+
+                    <!-- Gigs List -->
+                    <div id="gigsContainer" class="space-y-4"></div>
+                </div>
+
+                <!-- Work View -->
+                <div id="workView" class="hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold">Your Gigs</h2>
+                        <button onclick="resetFreelanceView()" class="text-indigo-400 text-sm">
+                            <i class="fas fa-arrow-left mr-1"></i> Back
+                        </button>
+                    </div>
+
+                    <!-- Create Gig Button -->
+                    <button onclick="openCreateGigModal()" class="w-full card rounded-2xl p-4 mb-6 flex items-center justify-center gap-3 border-2 border-dashed border-gray-600">
+                        <i class="fas fa-plus text-indigo-400"></i>
+                        <span class="text-gray-400">Create New Gig</span>
+                    </button>
+
+                    <!-- My Gigs -->
+                    <div id="myGigsContainer" class="space-y-4"></div>
+                </div>
+            </section>
+
+            <!-- Hardware Section -->
+            <section id="hardwareSection" class="section">
+                <button onclick="showSection('home')" class="flex items-center gap-2 text-gray-400 mb-6">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back</span>
+                </button>
+
+                <h2 class="text-2xl font-bold mb-6">Hardware Store</h2>
+
+                <!-- Tabs -->
+                <div class="flex gap-2 mb-6">
+                    <button onclick="showHardwareView('buy')" id="hardwareBuyBtn" class="flex-1 py-3 rounded-xl font-medium bg-indigo-600 text-white text-sm transition-all">
+                        <i class="fas fa-shopping-bag mr-2"></i>Browse
+                    </button>
+                    <button onclick="showHardwareView('sell')" id="hardwareSellBtn" class="flex-1 py-3 rounded-xl font-medium glass text-gray-400 text-sm transition-all">
+                        <i class="fas fa-tag mr-2"></i>Sell
+                    </button>
+                </div>
+
+                <!-- Buy View -->
+                <div id="hardwareBuyView">
+                    <div class="relative mb-6">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="searchHardware" placeholder="Search products..."
+                            class="w-full pl-11 pr-4 py-3 rounded-xl input-field text-sm outline-none" onkeyup="searchHardware()">
+                    </div>
+                    <div id="hardwareContainer" class="space-y-4"></div>
+                </div>
+
+                <!-- Sell View -->
+                <div id="hardwareSellView" class="hidden">
+                    <form id="sellHardwareForm" class="space-y-4">
+                        <div class="relative">
+                            <input type="text" id="productName" required placeholder="Product Name"
+                                class="w-full px-4 py-4 rounded-xl input-field text-sm outline-none">
+                        </div>
+                        <select id="productCondition" required class="w-full px-4 py-4 rounded-xl input-field text-sm outline-none">
+                            <option value="" disabled selected>Condition</option>
+                            <option value="new">Brand New</option>
+                            <option value="like-new">Like New</option>
+                            <option value="good">Good</option>
+                            <option value="fair">Fair</option>
+                        </select>
+                        <textarea id="productDescription" required rows="3" placeholder="Description"
+                            class="w-full px-4 py-4 rounded-xl input-field text-sm outline-none resize-none"></textarea>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">₹</span>
+                            <input type="number" id="productPrice" required min="1" placeholder="Price"
+                                class="w-full pl-10 pr-4 py-4 rounded-xl input-field text-sm outline-none">
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl btn-primary text-white font-semibold">
+                            <i class="fas fa-plus mr-2"></i>List Product
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Renting Section -->
+            <section id="rentingSection" class="section">
+                <button onclick="showSection('home')" class="flex items-center gap-2 text-gray-400 mb-6">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back</span>
+                </button>
+
+                <h2 class="text-2xl font-bold mb-2">Rentals</h2>
+                <p class="text-sm text-yellow-400/80 mb-6">
+                    <i class="fas fa-info-circle mr-1"></i>5% platform fee on all rentals
+                </p>
+
+                <!-- Tabs -->
+                <div class="flex gap-2 mb-6">
+                    <button onclick="showRentingView('rent')" id="rentingRentBtn" class="flex-1 py-3 rounded-xl font-medium bg-indigo-600 text-white text-sm transition-all">
+                        <i class="fas fa-hand-holding mr-2"></i>Rent
+                    </button>
+                    <button onclick="showRentingView('list')" id="rentingListBtn" class="flex-1 py-3 rounded-xl font-medium glass text-gray-400 text-sm transition-all">
+                        <i class="fas fa-list mr-2"></i>List
+                    </button>
+                </div>
+
+                
+                <div id="rentingRentView">
+                    <div class="relative mb-6">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="searchRental" placeholder="Search rentals..."
+                            class="w-full pl-11 pr-4 py-3 rounded-xl input-field text-sm outline-none" onkeyup="searchRentals()">
+                    </div>
+                    <div id="rentalsContainer" class="space-y-4"></div>
+                </div>
+
+               
+                <div id="rentingListView" class="hidden">
+                    <form id="listRentalForm" class="space-y-4">
+                        <input type="text" id="rentalName" required placeholder="Item Name"
+                            class="w-full px-4 py-4 rounded-xl input-field text-sm outline-none">
+                        <select id="rentalCategory" required class="w-full px-4 py-4 rounded-xl input-field text-sm outline-none">
+                            <option value="" disabled selected>Category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="books">Books</option>
+                            <option value="vehicles">Vehicles</option>
+                            <option value="equipment">Equipment</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <textarea id="rentalDescription" required rows="3" placeholder="Description"
+                            class="w-full px-4 py-4 rounded-xl input-field text-sm outline-none resize-none"></textarea>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs">₹/day</span>
+                                <input type="number" id="rentalPrice" required min="1" placeholder="Rate"
+                                    class="w-full pl-14 pr-4 py-4 rounded-xl input-field text-sm outline-none">
+                            </div>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs">₹</span>
+                                <input type="number" id="rentalDeposit" required min="0" placeholder="Deposit"
+                                    class="w-full pl-8 pr-4 py-4 rounded-xl input-field text-sm outline-none">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl btn-primary text-white font-semibold">
+                            <i class="fas fa-plus mr-2"></i>List for Rent
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+           
+            <section id="ordersSection" class="section">
+                <h2 class="text-2xl font-bold mb-6">My Orders</h2>
+                <div id="ordersContainer" class="space-y-4"></div>
+            </section>
+
+            <section id="profileSection" class="section">
+                <h2 class="text-2xl font-bold mb-6">Profile</h2>
+                <div class="glass rounded-3xl p-6 text-center mb-6">
+                    <div class="w-24 h-24 mx-auto bg-gradient-to-br from-pink-500 to-orange-500 rounded-full flex items-center justify-center mb-4">
+                        <span id="profileInitial" class="text-3xl font-bold"></span>
+                    </div>
+                    <h3 id="profileName" class="text-xl font-bold mb-1"></h3>
+                    <p id="profileId" class="text-gray-400 text-sm"></p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="glass rounded-2xl p-4 flex items-center gap-4">
+                        <div class="w-10 h-10 bg-indigo-500/20 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-wallet text-indigo-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium">Wallet Balance</p>
+                        </div>
+                        <span class="text-emerald-400 font-bold">₹<span id="profileWallet">5000</span></span>
+                    </div>
+
+                    <button onclick="logout()" class="w-full glass rounded-2xl p-4 flex items-center gap-4 text-left">
+                        <div class="w-10 h-10 bg-red-500/20 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-sign-out-alt text-red-400"></i>
+                        </div>
+                        <span class="text-sm font-medium">Logout</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <nav class="fixed bottom-0 left-0 right-0 bottom-nav z-50 px-6 py-4">
+            <div class="flex items-center justify-around">
+                <button onclick="showSection('home')" class="nav-item active flex flex-col items-center relative" data-tab="home">
+                    <div class="nav-indicator"></div>
+                    <i class="fas fa-home nav-icon text-xl mb-1"></i>
+                    <span class="text-xs">Home</span>
+                </button>
+                <button onclick="showSection('orders')" class="nav-item flex flex-col items-center relative text-gray-500" data-tab="orders">
+                    <div class="nav-indicator"></div>
+                    <i class="fas fa-receipt nav-icon text-xl mb-1"></i>
+                    <span class="text-xs">Orders</span>
+                </button>
+                <button onclick="showSection('chats')" class="nav-item flex flex-col items-center relative text-gray-500" data-tab="chats">
+                    <div class="nav-indicator"></div>
+                    <i class="fas fa-comment-alt nav-icon text-xl mb-1"></i>
+                    <span class="text-xs">Chats</span>
+                </button>
+                <button onclick="showSection('profile')" class="nav-item flex flex-col items-center relative text-gray-500" data-tab="profile">
+                    <div class="nav-indicator"></div>
+                    <i class="fas fa-user nav-icon text-xl mb-1"></i>
+                    <span class="text-xs">Profile</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <div id="chatModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80" onclick="closeChat()"></div>
+        <div class="absolute inset-x-0 bottom-0 h-[85vh] glass-dark rounded-t-3xl flex flex-col animate-slideUp">
+          
+            <div class="p-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center">
+                            <span id="chatUserInitial" class="font-bold"></span>
+                        </div>
+                        <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full status-online"></div>
+                    </div>
+                    <div>
+                        <h3 id="chatUserName" class="font-semibold"></h3>
+                        <p class="text-xs text-gray-400">Online</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="startCall()" class="w-10 h-10 glass rounded-full flex items-center justify-center">
+                        <i class="fas fa-phone text-green-400"></i>
+                    </button>
+                    <button onclick="startVideoCall()" class="w-10 h-10 glass rounded-full flex items-center justify-center">
+                        <i class="fas fa-video text-blue-400"></i>
+                    </button>
+                    <button onclick="closeChat()" class="w-10 h-10 glass rounded-full flex items-center justify-center">
+                        <i class="fas fa-times text-gray-400"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto no-scrollbar space-y-3"></div>
+
+    
+            <div class="p-4 border-t border-white/10">
+                <div class="flex gap-3">
+                    <input type="text" id="chatInput" placeholder="Type a message..."
+                        class="flex-1 px-4 py-3 rounded-full input-field text-sm outline-none" onkeypress="if(event.key==='Enter')sendMessage()">
+                    <button onclick="sendMessage()" class="w-12 h-12 btn-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="paymentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80" onclick="closePayment()"></div>
+        <div class="relative glass-dark rounded-3xl w-full max-w-sm animate-scaleIn">
+            <div class="p-6">
+                <h3 class="text-xl font-bold mb-6 text-center">Payment</h3>
+
+                <div class="bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-2xl p-6 text-center mb-6 border border-indigo-500/30">
+                    <p class="text-sm text-gray-400 mb-1">Amount</p>
+                    <p id="paymentAmount" class="text-4xl font-bold gradient-text">₹0</p>
+                </div>
+
+                <div class="space-y-3 mb-6">
+                    <label class="glass rounded-xl p-4 flex items-center gap-4 cursor-pointer">
+                        <input type="radio" name="paymentMethod" value="wallet" checked class="w-5 h-5 accent-indigo-500">
+                        <i class="fas fa-wallet text-indigo-400"></i>
+                        <span class="font-medium">Wallet</span>
+                    </label>
+                    <label class="glass rounded-xl p-4 flex items-center gap-4 cursor-pointer">
+                        <input type="radio" name="paymentMethod" value="upi" class="w-5 h-5 accent-indigo-500">
+                        <i class="fas fa-mobile-alt text-green-400"></i>
+                        <span class="font-medium">UPI</span>
+                    </label>
+                    <label class="glass rounded-xl p-4 flex items-center gap-4 cursor-pointer">
+                        <input type="radio" name="paymentMethod" value="card" class="w-5 h-5 accent-indigo-500">
+                        <i class="fas fa-credit-card text-blue-400"></i>
+                        <span class="font-medium">Card</span>
+                    </label>
+                    <label class="glass rounded-xl p-4 flex items-center gap-4 cursor-pointer">
+                        <input type="radio" name="paymentMethod" value="netbanking" class="w-5 h-5 accent-indigo-500">
+                        <i class="fas fa-university text-purple-400"></i>
+                        <span class="font-medium">Net Banking</span>
+                    </label>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="closePayment()" class="flex-1 py-4 rounded-xl glass font-medium">Cancel</button>
+                    <button onclick="processPayment()" class="flex-1 py-4 rounded-xl btn-primary font-medium">
+                        <i class="fas fa-lock mr-2"></i>Pay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="ratingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80" onclick="closeRating()"></div>
+        <div class="relative glass-dark rounded-3xl w-full max-w-sm animate-scaleIn">
+            <div class="p-6">
+                <h3 class="text-xl font-bold mb-2 text-center">Rate Your Experience</h3>
+                <p class="text-sm text-gray-400 text-center mb-6">Your feedback helps improve our marketplace</p>
+
+                <div id="ratingStars" class="flex justify-center gap-3 mb-6">
+                    <i onclick="setRating(1)" class="star fas fa-star text-3xl text-gray-600"></i>
+                    <i onclick="setRating(2)" class="star fas fa-star text-3xl text-gray-600"></i>
+                    <i onclick="setRating(3)" class="star fas fa-star text-3xl text-gray-600"></i>
+                    <i onclick="setRating(4)" class="star fas fa-star text-3xl text-gray-600"></i>
+                    <i onclick="setRating(5)" class="star fas fa-star text-3xl text-gray-600"></i>
+                </div>
+
+                <textarea id="ratingReview" rows="3" placeholder="Write your review (optional)..."
+                    class="w-full px-4 py-4 rounded-xl input-field text-sm outline-none resize-none mb-6"></textarea>
+
+                <div class="flex gap-3">
+                    <button onclick="closeRating()" class="flex-1 py-4 rounded-xl glass font-medium">Skip</button>
+                    <button onclick="submitRating()" class="flex-1 py-4 rounded-xl btn-primary font-medium">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="createGigModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80" onclick="closeCreateGigModal()"></div>
+        <div class="absolute inset-x-0 bottom-0 glass-dark rounded-t-3xl animate-slideUp max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold">Create Gig</h3>
+                    <button onclick="closeCreateGigModal()" class="w-10 h-10 glass rounded-full flex items-center justify-center">
+                        <i class="fas fa-times text-gray-400"></i>
+                    </button>
+                </div>
+
+                <form id="createGigForm" class="space-y-4">
+                    <input type="text" id="gigTitle" required placeholder="Gig Title"
+                        class="w-full px-4 py-4 rounded-xl input-field text-sm outline-none">
+                    <select id="gigCategory" required class="w-full px-4 py-4 rounded-xl input-field text-sm outline-none">
+                        <option value="" disabled selected>Category</option>
+                        <option value="webdev">Web Development</option>
+                        <option value="design">Graphic Design</option>
+                        <option value="tutoring">Tutoring</option>
+                        <option value="writing">Content Writing</option>
+                        <option value="video">Video Editing</option>
+                    </select>
+                    <textarea id="gigDescription" required rows="3" placeholder="Describe your services..."
+                        class="w-full px-4 py-4 rounded-xl input-field text-sm outline-none resize-none"></textarea>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">₹</span>
+                            <input type="number" id="gigPrice" required min="100" placeholder="Price"
+                                class="w-full pl-10 pr-4 py-4 rounded-xl input-field text-sm outline-none">
+                        </div>
+                        <div class="relative">
+                            <input type="number" id="gigDelivery" required min="1" placeholder="Days"
+                                class="w-full px-4 py-4 rounded-xl input-field text-sm outline-none">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs">days</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl btn-primary text-white font-semibold">
+                        <i class="fas fa-rocket mr-2"></i>Create Gig
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="callModal" class="fixed inset-0 z-50 hidden items-center justify-center" style="background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);">
+        <div class="text-center animate-fadeInUp">
+            <div class="w-32 h-32 mx-auto mb-8 relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full animate-pulse-glow"></div>
+                <div class="absolute inset-2 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-full flex items-center justify-center">
+                    <span id="callUserInitial" class="text-4xl font-bold"></span>
+                </div>
+            </div>
+            <p id="callUserName" class="text-xl font-bold mb-2"></p>
+            <p id="callStatus" class="text-gray-400 mb-12">Calling...</p>
+
+            <button onclick="endCall()" class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto hover:bg-red-600 transition-all">
+                <i class="fas fa-phone-slash text-xl text-white"></i>
+            </button>
+        </div>
+    </div>
+
+   
+    <div id="toast" class="fixed top-20 left-4 right-4 z-50 transform -translate-y-full opacity-0 transition-all duration-300">
+        <div class="glass-dark rounded-2xl p-4 flex items-center gap-3">
+            <div id="toastIcon" class="w-10 h-10 bg-green-500/20 rounded-xl flex items-center justify-center">
+                <i class="fas fa-check text-green-400"></i>
+            </div>
+            <p id="toastMessage" class="text-sm font-medium flex-1"></p>
+        </div>
+    </div>
+
+    <script>
+       
+        let currentUser = null;
+        let walletBalance = 5000;
+        let currentRating = 0;
+        let currentOrderId = null;
+        let currentChatUser = null;
+        let pendingPayment = null;
+
+       
+        let gigs = [
+            { id: 1, title: "Full-Stack Web Development", category: "webdev", description: "React, Node.js, MongoDB - Complete web solutions", price: 2500, delivery: 5, seller: "Rahul Sharma", sellerId: "STU2024002", rating: 4.9, reviews: 47, avatar: "RS" },
+            { id: 2, title: "Logo & Brand Identity Design", category: "design", description: "Creative and unique brand designs", price: 800, delivery: 3, seller: "Priya Patel", sellerId: "STU2024003", rating: 4.8, reviews: 62, avatar: "PP" },
+            { id: 3, title: "JEE/NEET Math Tutoring", category: "tutoring", description: "Expert coaching for competitive exams", price: 400, delivery: 1, seller: "Amit Kumar", sellerId: "STU2024004", rating: 4.7, reviews: 38, avatar: "AK" },
+            { id: 4, title: "SEO Blog Writing", category: "writing", description: "Engaging content that ranks", price: 500, delivery: 2, seller: "Sneha Gupta", sellerId: "STU2024005", rating: 4.6, reviews: 29, avatar: "SG" },
+            { id: 5, title: "YouTube Video Editing", category: "video", description: "Professional edits with effects & transitions", price: 1200, delivery: 4, seller: "Vikram Singh", sellerId: "STU2024006", rating: 4.5, reviews: 23, avatar: "VS" }
+        ];
+
+        let hardware = [
+            { id: 1, name: "Arduino Uno R3 Kit", condition: "new", description: "Complete starter kit with 20+ sensors", price: 1800, seller: "Tech Hub", sellerId: "STU2024007", icon: "fa-microchip" },
+            { id: 2, name: "Raspberry Pi 4 (8GB)", condition: "like-new", description: "Perfect for projects, barely used", price: 5500, seller: "Rohan M.", sellerId: "STU2024008", icon: "fa-server" },
+            { id: 3, name: "Mechanical Keyboard RGB", condition: "good", description: "Cherry MX Blue switches", price: 2200, seller: "Gaming Zone", sellerId: "STU2024009", icon: "fa-keyboard" },
+            { id: 4, name: "USB Oscilloscope 100MHz", condition: "new", description: "2 channel digital scope", price: 4000, seller: "Lab Store", sellerId: "STU2024010", icon: "fa-wave-square" }
+        ];
+
+        let rentals = [
+            { id: 1, name: "Canon EOS 200D DSLR", category: "electronics", description: "18-55mm lens, perfect for events", dailyRate: 600, deposit: 5000, owner: "Photo Club", ownerId: "STU2024011", icon: "fa-camera" },
+            { id: 2, name: "Engineering Drawing Set", category: "equipment", description: "Professional drafting tools", dailyRate: 80, deposit: 400, owner: "Design Lab", ownerId: "STU2024012", icon: "fa-drafting-compass" },
+            { id: 3, name: "Mountain Bike - 21 Gear", category: "vehicles", description: "Hero Sprint, well maintained", dailyRate: 150, deposit: 1500, owner: "Sports Club", ownerId: "STU2024013", icon: "fa-bicycle" },
+            { id: 4, name: "Epson Projector Full HD", category: "electronics", description: "3000 lumens, HDMI support", dailyRate: 400, deposit: 3000, owner: "Event Team", ownerId: "STU2024014", icon: "fa-video" }
+        ];
+
+        let orders = [];
+        let myGigs = [];
+        let chatMessages = {};
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            currentUser = {
+                universityId: document.getElementById('universityId').value,
+                rollNo: document.getElementById('rollNo').value,
+                fullName: document.getElementById('fullName').value
+            };
+            localStorage.setItem('unimarket_user', JSON.stringify(currentUser));
+            initDashboard();
+            showPage('dashboardPage');
+            showToast('Welcome to UniMarket!', 'success');
+        });
+
+        function initDashboard() {
+            document.getElementById('userNameDisplay').textContent = currentUser.fullName.split(' ')[0];
+            document.getElementById('userInitial').textContent = currentUser.fullName.charAt(0);
+            document.getElementById('profileInitial').textContent = currentUser.fullName.charAt(0);
+            document.getElementById('profileName').textContent = currentUser.fullName;
+            document.getElementById('profileId').textContent = currentUser.universityId + ' • ' + currentUser.rollNo;
+            loadGigs();
+            loadHardware();
+            loadRentals();
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => {
+                s.classList.remove('active');
+            });
+
+            const sectionMap = {
+                'home': 'homeSection',
+                'freelancing': 'freelancingSection',
+                'hardware': 'hardwareSection',
+                'renting': 'rentingSection',
+                'orders': 'ordersSection',
+                'profile': 'profileSection'
+            };
+
+            const section = document.getElementById(sectionMap[sectionId]);
+            if (section) {
+                section.classList.add('active');
+            }
+
+          
+            document.querySelectorAll('.nav-item').forEach(n => {
+                n.classList.remove('active');
+                n.classList.add('text-gray-500');
+            });
+            const navItem = document.querySelector(`.nav-item[data-tab="${sectionId}"]`);
+            if (navItem) {
+                navItem.classList.add('active');
+                navItem.classList.remove('text-gray-500');
+            }
+
+            if (sectionId === 'orders') loadOrders();
+            if (sectionId === 'profile') {
+                document.getElementById('profileWallet').textContent = walletBalance;
+            }
+        }
+
+        function showProfile() {
+            showSection('profile');
+        }
+
+        function logout() {
+            localStorage.removeItem('unimarket_user');
+            currentUser = null;
+            showPage('loginPage');
+            showToast('Logged out successfully', 'success');
+        }
+
+        // Freelancing
+        function setFreelanceRole(role) {
+            document.getElementById('freelanceRoleSelect').classList.add('hidden');
+            if (role === 'hire') {
+                document.getElementById('hireView').classList.remove('hidden');
+            } else {
+                document.getElementById('workView').classList.remove('hidden');
+                loadMyGigs();
+            }
+        }
+
+        function resetFreelanceView() {
+            document.getElementById('freelanceRoleSelect').classList.remove('hidden');
+            document.getElementById('hireView').classList.add('hidden');
+            document.getElementById('workView').classList.add('hidden');
+        }
+
+        function loadGigs() {
+            const container = document.getElementById('gigsContainer');
+            const sorted = [...gigs].sort((a, b) => b.rating - a.rating);
+            container.innerHTML = sorted.map((gig, i) => `
+                <div class="card rounded-2xl p-4 animate-fadeInUp" style="animation-delay: ${i * 0.1}s">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <span class="font-bold text-sm">${gig.avatar}</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-xs px-2 py-0.5 bg-indigo-500/20 text-indigo-400 rounded-full">${getCategoryName(gig.category)}</span>
+                                <div class="flex items-center gap-1 text-yellow-400">
+                                    <i class="fas fa-star text-xs"></i>
+                                    <span class="text-xs font-medium">${gig.rating}</span>
+                                    <span class="text-xs text-gray-500">(${gig.reviews})</span>
+                                </div>
+                            </div>
+                            <h3 class="font-semibold text-sm mb-1 truncate">${gig.title}</h3>
+                            <p class="text-xs text-gray-400 mb-3 line-clamp-2">${gig.description}</p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-gray-500">From</span>
+                                    <span class="font-bold text-lg gradient-text ml-1">₹${gig.price}</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openChat('${gig.seller}', '${gig.sellerId}')" class="w-10 h-10 glass rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-comment text-indigo-400 text-sm"></i>
+                                    </button>
+                                    <button onclick="hireGig(${gig.id})" class="px-4 py-2 btn-primary rounded-xl text-sm font-medium">
+                                        Hire
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchGigs() {
+            const query = document.getElementById('searchGigs').value.toLowerCase();
+            const filtered = gigs.filter(g => 
+                g.title.toLowerCase().includes(query) || 
+                g.description.toLowerCase().includes(query) ||
+                g.category.toLowerCase().includes(query)
+            ).sort((a, b) => b.rating - a.rating);
+            
+            const container = document.getElementById('gigsContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="text-center py-12 text-gray-500"><i class="fas fa-search text-4xl mb-4 opacity-50"></i><p>No gigs found</p></div>';
+                return;
+            }
+            container.innerHTML = filtered.map(gig => `
+                <div class="card rounded-2xl p-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <span class="font-bold text-sm">${gig.avatar}</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-xs px-2 py-0.5 bg-indigo-500/20 text-indigo-400 rounded-full">${getCategoryName(gig.category)}</span>
+                                <div class="flex items-center gap-1 text-yellow-400">
+                                    <i class="fas fa-star text-xs"></i>
+                                    <span class="text-xs font-medium">${gig.rating}</span>
+                                </div>
+                            </div>
+                            <h3 class="font-semibold text-sm mb-1 truncate">${gig.title}</h3>
+                            <p class="text-xs text-gray-400 mb-3">${gig.description}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold gradient-text">₹${gig.price}</span>
+                                <button onclick="hireGig(${gig.id})" class="px-4 py-2 btn-primary rounded-xl text-sm font-medium">Hire</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function hireGig(gigId) {
+            const gig = gigs.find(g => g.id === gigId);
+            pendingPayment = { type: 'gig', item: gig, amount: gig.price };
+            document.getElementById('paymentAmount').textContent = '₹' + gig.price;
+            document.getElementById('paymentModal').classList.remove('hidden');
+            document.getElementById('paymentModal').classList.add('flex');
+        }
+
+        function openCreateGigModal() {
+            document.getElementById('createGigModal').classList.remove('hidden');
+        }
+
+        function closeCreateGigModal() {
+            document.getElementById('createGigModal').classList.add('hidden');
+        }
+
+        document.getElementById('createGigForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newGig = {
+                id: Date.now(),
+                title: document.getElementById('gigTitle').value,
+                category: document.getElementById('gigCategory').value,
+                description: document.getElementById('gigDescription').value,
+                price: parseInt(document.getElementById('gigPrice').value),
+                delivery: parseInt(document.getElementById('gigDelivery').value),
+                seller: currentUser.fullName,
+                sellerId: currentUser.universityId,
+                rating: 0,
+                reviews: 0,
+                avatar: currentUser.fullName.split(' ').map(n => n[0]).join('').substring(0, 2)
+            };
+            myGigs.push(newGig);
+            gigs.push(newGig);
+            this.reset();
+            closeCreateGigModal();
+            loadMyGigs();
+            showToast('Gig created successfully!', 'success');
+        });
+
+        function loadMyGigs() {
+            const container = document.getElementById('myGigsContainer');
+            const userGigs = myGigs.filter(g => g.sellerId === currentUser?.universityId);
+            
+            if (userGigs.length === 0) {
+                container.innerHTML = '<div class="text-center py-12 text-gray-500"><i class="fas fa-briefcase text-4xl mb-4 opacity-50"></i><p>No gigs yet</p></div>';
+                return;
+            }
+            
+            container.innerHTML = userGigs.map(gig => `
+                <div class="card rounded-2xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs px-2 py-1 bg-green-500/20 text-green-400 rounded-full">
+                            <i class="fas fa-circle text-xs mr-1"></i>Active
+                        </span>
+                        <div class="flex items-center gap-1 text-yellow-400">
+                            <i class="fas fa-star text-xs"></i>
+                            <span class="text-xs">${gig.rating || 'New'}</span>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold mb-1">${gig.title}</h3>
+                    <p class="text-sm text-gray-400 mb-3">${gig.description}</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold gradient-text">₹${gig.price}</span>
+                        <span class="text-xs text-gray-500">${gig.delivery} day delivery</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+   
+        function showHardwareView(view) {
+            const buyBtn = document.getElementById('hardwareBuyBtn');
+            const sellBtn = document.getElementById('hardwareSellBtn');
+            const buyView = document.getElementById('hardwareBuyView');
+            const sellView = document.getElementById('hardwareSellView');
+
+            if (view === 'buy') {
+                buyBtn.classList.add('bg-indigo-600', 'text-white');
+                buyBtn.classList.remove('glass', 'text-gray-400');
+                sellBtn.classList.remove('bg-indigo-600', 'text-white');
+                sellBtn.classList.add('glass', 'text-gray-400');
+                buyView.classList.remove('hidden');
+                sellView.classList.add('hidden');
+            } else {
+                sellBtn.classList.add('bg-indigo-600', 'text-white');
+                sellBtn.classList.remove('glass', 'text-gray-400');
+                buyBtn.classList.remove('bg-indigo-600', 'text-white');
+                buyBtn.classList.add('glass', 'text-gray-400');
+                sellView.classList.remove('hidden');
+                buyView.classList.add('hidden');
+            }
+        }
+
+        function loadHardware() {
+            const container = document.getElementById('hardwareContainer');
+            container.innerHTML = hardware.map((item, i) => `
+                <div class="card rounded-2xl p-4 animate-fadeInUp" style="animation-delay: ${i * 0.1}s">
+                    <div class="flex gap-4">
+                        <div class="w-20 h-20 bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas ${item.icon} text-2xl text-orange-400"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <span class="text-xs px-2 py-0.5 bg-orange-500/20 text-orange-400 rounded-full">${getConditionName(item.condition)}</span>
+                            <h3 class="font-semibold text-sm mt-2 mb-1 truncate">${item.name}</h3>
+                            <p class="text-xs text-gray-400 mb-2">${item.description}</p>
+                            <p class="text-xs text-gray-500 mb-3">by ${item.seller}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-lg gradient-text">₹${item.price}</span>
+                                <button onclick="buyHardware(${item.id})" class="px-4 py-2 btn-primary rounded-xl text-sm font-medium">Buy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchHardware() {
+            const query = document.getElementById('searchHardware').value.toLowerCase();
+            const filtered = hardware.filter(h => h.name.toLowerCase().includes(query) || h.description.toLowerCase().includes(query));
+            
+            const container = document.getElementById('hardwareContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="text-center py-12 text-gray-500"><i class="fas fa-box-open text-4xl mb-4 opacity-50"></i><p>No products found</p></div>';
+                return;
+            }
+            
+            container.innerHTML = filtered.map(item => `
+                <div class="card rounded-2xl p-4">
+                    <div class="flex gap-4">
+                        <div class="w-20 h-20 bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas ${item.icon} text-2xl text-orange-400"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-semibold text-sm mb-1 truncate">${item.name}</h3>
+                            <p class="text-xs text-gray-400 mb-3">${item.description}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold gradient-text">₹${item.price}</span>
+                                <button onclick="buyHardware(${item.id})" class="px-4 py-2 btn-primary rounded-xl text-sm font-medium">Buy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function buyHardware(itemId) {
+            const item = hardware.find(h => h.id === itemId);
+            pendingPayment = { type: 'hardware', item: item, amount: item.price };
+            document.getElementById('paymentAmount').textContent = '₹' + item.price;
+            document.getElementById('paymentModal').classList.remove('hidden');
+            document.getElementById('paymentModal').classList.add('flex');
+        }
+
+        document.getElementById('sellHardwareForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newProduct = {
+                id: Date.now(),
+                name: document.getElementById('productName').value,
+                condition: document.getElementById('productCondition').value,
+                description: document.getElementById('productDescription').value,
+                price: parseInt(document.getElementById('productPrice').value),
+                seller: currentUser.fullName,
+                sellerId: currentUser.universityId,
+                icon: 'fa-box'
+            };
+            hardware.push(newProduct);
+            this.reset();
+            showHardwareView('buy');
+            loadHardware();
+            showToast('Product listed!', 'success');
+        });
+
+       
+        function showRentingView(view) {
+            const rentBtn = document.getElementById('rentingRentBtn');
+            const listBtn = document.getElementById('rentingListBtn');
+            const rentView = document.getElementById('rentingRentView');
+            const listView = document.getElementById('rentingListView');
+
+            if (view === 'rent') {
+                rentBtn.classList.add('bg-indigo-600', 'text-white');
+                rentBtn.classList.remove('glass', 'text-gray-400');
+                listBtn.classList.remove('bg-indigo-600', 'text-white');
+                listBtn.classList.add('glass', 'text-gray-400');
+                rentView.classList.remove('hidden');
+                listView.classList.add('hidden');
+            } else {
+                listBtn.classList.add('bg-indigo-600', 'text-white');
+                listBtn.classList.remove('glass', 'text-gray-400');
+                rentBtn.classList.remove('bg-indigo-600', 'text-white');
+                rentBtn.classList.add('glass', 'text-gray-400');
+                listView.classList.remove('hidden');
+                rentView.classList.add('hidden');
+            }
+        }
+
+        function loadRentals() {
+            const container = document.getElementById('rentalsContainer');
+            container.innerHTML = rentals.map((item, i) => `
+                <div class="card rounded-2xl p-4 animate-fadeInUp" style="animation-delay: ${i * 0.1}s">
+                    <div class="flex gap-4">
+                        <div class="w-20 h-20 bg-gradient-to-br from-green-500/20 to-emerald-500/20 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas ${item.icon} text-2xl text-green-400"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <span class="text-xs px-2 py-0.5 bg-green-500/20 text-green-400 rounded-full">${getRentalCategoryName(item.category)}</span>
+                            <h3 class="font-semibold text-sm mt-2 mb-1 truncate">${item.name}</h3>
+                            <p class="text-xs text-gray-400 mb-2">${item.description}</p>
+                            <div class="flex items-center gap-4 mb-3 text-xs text-gray-500">
+                                <span><i class="fas fa-rupee-sign mr-1"></i>${item.dailyRate}/day</span>
+                                <span><i class="fas fa-shield-alt mr-1"></i>₹${item.deposit} deposit</span>
+                            </div>
+                            <button onclick="rentItem(${item.id})" class="w-full py-2 btn-primary rounded-xl text-sm font-medium">Rent Now</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchRentals() {
+            const query = document.getElementById('searchRental').value.toLowerCase();
+            const filtered = rentals.filter(r => r.name.toLowerCase().includes(query) || r.description.toLowerCase().includes(query));
+            
+            const container = document.getElementById('rentalsContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="text-center py-12 text-gray-500"><i class="fas fa-exchange-alt text-4xl mb-4 opacity-50"></i><p>No rentals found</p></div>';
+                return;
+            }
+            
+            container.innerHTML = filtered.map(item => `
+                <div class="card rounded-2xl p-4">
+                    <div class="flex gap-4">
+                        <div class="w-20 h-20 bg-gradient-to-br from-green-500/20 to-emerald-500/20 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas ${item.icon} text-2xl text-green-400"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-semibold text-sm mb-1 truncate">${item.name}</h3>
+                            <p class="text-xs text-gray-400 mb-3">${item.description}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold gradient-text">₹${item.dailyRate}/day</span>
+                                <button onclick="rentItem(${item.id})" class="px-4 py-2 btn-primary rounded-xl text-sm font-medium">Rent</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function rentItem(itemId) {
+            const item = rentals.find(r => r.id === itemId);
+            const platformFee = Math.round(item.dailyRate * 0.05);
+            const total = item.dailyRate + item.deposit + platformFee;
+            pendingPayment = { type: 'rental', item: item, amount: total, platformFee: platformFee };
+            document.getElementById('paymentAmount').innerHTML = `₹${total} <span class="text-sm text-gray-400">(+5% fee)</span>`;
+            document.getElementById('paymentModal').classList.remove('hidden');
+            document.getElementById('paymentModal').classList.add('flex');
+        }
+
+        document.getElementById('listRentalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newRental = {
+                id: Date.now(),
+                name: document.getElementById('rentalName').value,
+                category: document.getElementById('rentalCategory').value,
+                description: document.getElementById('rentalDescription').value,
+                dailyRate: parseInt(document.getElementById('rentalPrice').value),
+                deposit: parseInt(document.getElementById('rentalDeposit').value),
+                owner: currentUser.fullName,
+                ownerId: currentUser.universityId,
+                icon: 'fa-box'
+            };
+            rentals.push(newRental);
+            this.reset();
+            showRentingView('rent');
+            loadRentals();
+            showToast('Item listed for rent!', 'success');
+        });
+
+        function closePayment() {
+            document.getElementById('paymentModal').classList.add('hidden');
+            document.getElementById('paymentModal').classList.remove('flex');
+            pendingPayment = null;
+        }
+
+        function processPayment() {
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            
+            if (method === 'wallet' && walletBalance < pendingPayment.amount) {
+                showToast('Insufficient balance!', 'error');
+                return;
+            }
+
+            if (method === 'wallet') {
+                walletBalance -= pendingPayment.amount;
+                document.getElementById('walletAmount').textContent = walletBalance;
+            }
+
+            const order = {
+                id: Date.now(),
+                type: pendingPayment.type,
+                item: pendingPayment.item,
+                amount: pendingPayment.amount,
+                status: 'active',
+                date: new Date().toLocaleDateString(),
+                paymentMethod: method
+            };
+            orders.push(order);
+            currentOrderId = order.id;
+
+            closePayment();
+            showToast('Payment successful!', 'success');
+            
+            setTimeout(() => openRating(order.id), 2000);
+        }
+
+
+        function loadOrders() {
+            const container = document.getElementById('ordersContainer');
+            
+            if (orders.length === 0) {
+                container.innerHTML = '<div class="text-center py-12 text-gray-500"><i class="fas fa-receipt text-4xl mb-4 opacity-50"></i><p>No orders yet</p></div>';
+                return;
+            }
+
+            container.innerHTML = orders.map(order => `
+                <div class="card rounded-2xl p-4 animate-fadeInUp">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs px-2 py-1 ${order.status === 'active' ? 'bg-green-500/20 text-green-400' : 'bg-gray-500/20 text-gray-400'} rounded-full">
+                            ${order.status.toUpperCase()}
+                        </span>
+                        <span class="text-xs text-gray-500">${order.date}</span>
+                    </div>
+                    <h3 class="font-semibold mb-1">${order.item.name || order.item.title}</h3>
+                    <p class="text-sm text-gray-400 mb-3">${order.item.description}</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold gradient-text">₹${order.amount}</span>
+                        <div class="flex gap-2">
+                            ${order.status === 'active' ? `<button onclick="openRating(${order.id})" class="px-3 py-2 glass rounded-xl text-xs font-medium text-indigo-400">Rate</button>` : ''}
+                            <button onclick="openChat('${order.item.seller || order.item.owner}', '${order.item.sellerId || order.item.ownerId}')" class="px-3 py-2 glass rounded-xl text-xs font-medium">Chat</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+
+        function openChat(userName, oderId) {
+            currentChatUser = { name: userName, oderId };
+            document.getElementById('chatUserName').textContent = userName;
+            document.getElementById('chatUserInitial').textContent = userName.charAt(0);
+            
+            if (!chatMessages[oderId]) {
+                chatMessages[oderId] = [
+                    { from: 'them', text: 'Hi! How can I help you today?', time: '10:00 AM' }
+                ];
+            }
+            
+            loadChatMessages();
+            document.getElementById('chatModal').classList.remove('hidden');
+        }
+
+        function closeChat() {
+            document.getElementById('chatModal').classList.add('hidden');
+        }
+
+        function loadChatMessages() {
+            const container = document.getElementById('chatMessages');
+            const messages = chatMessages[currentChatUser.oderId] || [];
+            
+            container.innerHTML = messages.map(msg => `
+                <div class="chat-bubble ${msg.from === 'me' ? 'ml-auto' : 'mr-auto'} max-w-[80%]">
+                    <div class="${msg.from === 'me' ? 'bg-gradient-to-r from-indigo-500 to-purple-500' : 'glass'} px-4 py-3 rounded-2xl ${msg.from === 'me' ? 'rounded-br-md' : 'rounded-bl-md'}">
+                        ${msg.text}
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 ${msg.from === 'me' ? 'text-right' : ''}">${msg.time}</p>
+                </div>
+            `).join('');
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            chatMessages[currentChatUser.oderId].push({ from: 'me', text, time });
+            
+            input.value = '';
+            loadChatMessages();
+
+            setTimeout(() => {
+                chatMessages[currentChatUser.oderId].push({ 
+                    from: 'them', 
+                    text: 'Thanks for reaching out! I\'ll respond shortly.', 
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                });
+                loadChatMessages();
+            }, 1500);
+        }
+
+
+        function startCall() {
+            document.getElementById('callUserName').textContent = currentChatUser.name;
+            document.getElementById('callUserInitial').textContent = currentChatUser.name.charAt(0);
+            document.getElementById('callStatus').textContent = 'Calling...';
+            document.getElementById('callModal').classList.remove('hidden');
+            document.getElementById('callModal').classList.add('flex');
+            
+            setTimeout(() => {
+                document.getElementById('callStatus').textContent = 'Connected - 00:00';
+                let seconds = 0;
+                window.callTimer = setInterval(() => {
+                    seconds++;
+                    const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+                    const secs = (seconds % 60).toString().padStart(2, '0');
+                    document.getElementById('callStatus').textContent = `Connected - ${mins}:${secs}`;
+                }, 1000);
+            }, 2000);
+        }
+
+        function startVideoCall() {
+            startCall();
+            document.getElementById('callStatus').textContent = 'Video Calling...';
+        }
+
+        function endCall() {
+            clearInterval(window.callTimer);
+            document.getElementById('callModal').classList.add('hidden');
+            document.getElementById('callModal').classList.remove('flex');
+            showToast('Call ended', 'success');
+        }
+
+        function openRating(orderId) {
+            currentOrderId = orderId;
+            currentRating = 0;
+            document.querySelectorAll('#ratingStars i').forEach(s => {
+                s.classList.remove('active');
+                s.classList.add('text-gray-600');
+            });
+            document.getElementById('ratingReview').value = '';
+            document.getElementById('ratingModal').classList.remove('hidden');
+            document.getElementById('ratingModal').classList.add('flex');
+        }
+
+        function closeRating() {
+            document.getElementById('ratingModal').classList.add('hidden');
+            document.getElementById('ratingModal').classList.remove('flex');
+        }
+
+        function setRating(rating) {
+            currentRating = rating;
+            document.querySelectorAll('#ratingStars i').forEach((s, i) => {
+                if (i < rating) {
+                    s.classList.add('active');
+                    s.classList.remove('text-gray-600');
+                } else {
+                    s.classList.remove('active');
+                    s.classList.add('text-gray-600');
+                }
+            });
+        }
+
+        function submitRating() {
+            if (currentRating === 0) {
+                showToast('Please select a rating', 'error');
+                return;
+            }
+
+            const order = orders.find(o => o.id === currentOrderId);
+            if (order) {
+                order.status = 'completed';
+                order.rating = currentRating;
+            }
+
+            closeRating();
+            showToast('Thanks for rating!', 'success');
+            loadOrders();
+
+            if (currentRating <= 2) {
+                setTimeout(() => {
+                    if (confirm('We noticed a low rating. Would you like to request verification?')) {
+                        showToast('Verification requested', 'success');
+                    }
+                }, 500);
+            }
+        }
+
+        function getCategoryName(cat) {
+            const names = { webdev: 'Web Dev', design: 'Design', tutoring: 'Tutoring', writing: 'Writing', video: 'Video' };
+            return names[cat] || cat;
+        }
+
+        function getConditionName(condition) {
+            const names = { 'new': 'New', 'like-new': 'Like New', 'good': 'Good', 'fair': 'Fair' };
+            return names[condition] || condition;
+        }
+
+        function getRentalCategoryName(cat) {
+            const names = { electronics: 'Electronics', books: 'Books', vehicles: 'Vehicles', equipment: 'Equipment', other: 'Other' };
+            return names[cat] || cat;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            document.getElementById('toastMessage').textContent = message;
+            
+            if (type === 'success') {
+                icon.innerHTML = '<i class="fas fa-check text-green-400"></i>';
+                icon.className = 'w-10 h-10 bg-green-500/20 rounded-xl flex items-center justify-center';
+            } else {
+                icon.innerHTML = '<i class="fas fa-exclamation text-red-400"></i>';
+                icon.className = 'w-10 h-10 bg-red-500/20 rounded-xl flex items-center justify-center';
+            }
+            
+            toast.classList.remove('-translate-y-full', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('-translate-y-full', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        function openFilterModal() {
+            showToast('Filter coming soon!', 'success');
+        }
+
+        window.onload = function() {
+            const savedUser = localStorage.getItem('unimarket_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                initDashboard();
+                showPage('dashboardPage');
+            }
+        };
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideUp {
+                from { transform: translateY(100%); }
+                to { transform: translateY(0); }
+            }
+            .animate-slideUp { animation: slideUp 0.3s ease-out; }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
